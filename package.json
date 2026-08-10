@@ -1,6 +1,6 @@
 {
   "name": "schema-drift",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Finds structured data that contradicts your own website. Validators check whether your JSON-LD is well formed; this checks whether it is true.",
   "type": "module",
   "bin": {

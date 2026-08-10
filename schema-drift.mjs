@@ -20,7 +20,10 @@
  * Exit code 1 on any finding, so it works as a CI step.
  */
 
-const VERSION = "1.0.0";
+import { realpathSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+
+const VERSION = "1.0.1";
 
 // ---------------------------------------------------------------- rules
 //
@@ -279,8 +282,8 @@ async function main() {
   const { options, positional } = parseArgs(process.argv.slice(2));
 
   if (options.configPath) {
-    const fs = await import("node:fs");
-    Object.assign(options, JSON.parse(fs.readFileSync(options.configPath, "utf8")));
+    const { readFileSync } = await import("node:fs");
+    Object.assign(options, JSON.parse(readFileSync(options.configPath, "utf8")));
   }
   const origin = (options.origin || positional[0] || "").replace(/\/$/, "");
   if (!origin) {
@@ -367,8 +370,26 @@ async function main() {
   console.log("\nno drift found");
 }
 
-// Only run when executed, so the rules can be imported by tests.
-if (import.meta.url === `file://${process.argv[1]}`) {
+/**
+ * Run only when executed, so the rules stay importable from tests.
+ *
+ * The obvious `import.meta.url === "file://" + process.argv[1]` is wrong and fails silently,
+ * which is the worst way to be wrong. npm and npx install a bin as a symlink, so argv[1] is
+ * the link while import.meta.url is the real file: the comparison is false, main() never
+ * runs, and the command exits 0 having printed nothing. Resolving the symlink first, and
+ * building the URL with pathToFileURL rather than string concatenation, handles that and
+ * Windows paths at the same time.
+ */
+function invokedDirectly() {
+  if (!process.argv[1]) return false;
+  try {
+    return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href;
+  } catch {
+    return false;
+  }
+}
+
+if (invokedDirectly()) {
   main().catch((error) => {
     console.error(error.stack || error.message);
     process.exit(2);
