@@ -1,0 +1,44 @@
+{
+  "name": "schema-drift",
+  "version": "1.0.0",
+  "description": "Finds structured data that contradicts your own website. Validators check whether your JSON-LD is well formed; this checks whether it is true.",
+  "type": "module",
+  "bin": {
+    "schema-drift": "./schema-drift.mjs"
+  },
+  "main": "./schema-drift.mjs",
+  "exports": {
+    ".": "./schema-drift.mjs"
+  },
+  "files": [
+    "schema-drift.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "keywords": [
+    "schema.org",
+    "json-ld",
+    "structured-data",
+    "seo",
+    "rich-results",
+    "validation",
+    "ci",
+    "linter"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vojtisprime11/schema-drift.git"
+  },
+  "homepage": "https://github.com/vojtisprime11/schema-drift#readme",
+  "bugs": {
+    "url": "https://github.com/vojtisprime11/schema-drift/issues"
+  },
+  "dependencies": {}
+}

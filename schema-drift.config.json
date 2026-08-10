@@ -1,0 +1,10 @@
+{
+  "origin": "https://vyldor.com",
+  "mustNotClaim": ["forSale", "reviewed", "employs", "funded"],
+  "bannedText": ["^a (black|brown) .*belt"],
+  "require": {
+    "Product": ["name", "image", "description"],
+    "Organization": ["url", "logo"]
+  },
+  "ignore": ["/cs"]
+}
