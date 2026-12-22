@@ -1,5 +1,5 @@
 {
-  "origin": "https://vyldor.com",
+  "origin": "https://example.com",
   "mustNotClaim": ["forSale", "reviewed", "employs", "funded"],
   "bannedText": ["^a (black|brown) .*belt"],
   "require": {

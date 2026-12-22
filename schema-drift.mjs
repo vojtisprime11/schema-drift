@@ -274,8 +274,6 @@ Options
   --version, --help
 
 Exits 1 if anything is found, so it can gate a deploy.
-
-Why this exists: https://vyldor.com/journal/we-told-google-the-belt-was-free
 `;
 
 async function main() {

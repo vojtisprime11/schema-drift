@@ -45,9 +45,6 @@ reasonable. The underlying problem is that `Offer` has no field for *there is no
 price of zero is still a price, and `PreOrder` is still a claim. Prose can carry a negation.
 A schema field cannot, because the vocabulary only contains values that assert something.
 
-The full write-up is here:
-[Our own structured data told Google the belt was free](https://vyldor.com/journal/we-told-google-the-belt-was-free).
-
 Structured data also fails silently by design. Google does not report a block it discarded
 for an empty value; the rich result simply never appears. So this is a check you have to run
 yourself, and it belongs in CI next to your tests.
